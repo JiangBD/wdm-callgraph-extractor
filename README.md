@@ -32,6 +32,7 @@ Doing this manually inside Ghidra requires repeatedly jumping across nested help
              │
              ▼
 [4. Output: Call Graph + Decompiled C + Compact x64 ASM (.md)]
+```
 ## Bonus: Custom x64 WDM Type Archive (`.gdt`) for Clean Decompilation
 
 By default, Ghidra does not ship with Windows Kernel Mode Driver (WDM) structure definitions. Without them, decompiled `.sys` drivers collapse into raw byte offsets and guessed pointer arithmetic (e.g., `*(longlong *)(param_1 + 0x70)`), making exported pseudocode slow to audit.
