@@ -42,4 +42,4 @@ To solve this, this project includes a workflow for building a **reusable x64 WD
 * **Accurate Kernel Type Recovery:** Restores standard kernel structs—such as `DRIVER_OBJECT`, `DEVICE_OBJECT`, `IRP`, and `IO_STACK_LOCATION`—directly inside Ghidra's decompiler.
 * **Cleaner Call-Graph Reports:** Applying the `.gdt` archive before running `wdm_callgraph_extractor.py` ensures that every function exported in the final Markdown report shows readable Windows kernel types instead of raw offsets.
 
-👉 **Reproduce it on your machine:** Follow the step-by-step setup guide in [`docs/build-wdm-gdt.md`](docs/build-wdm-gdt.md).
+👉 **Reproduce it on your machine:** Follow the step-by-step setup guide in [`/ghidra-wdm-x64`](/ghidra-wdm-x64).
