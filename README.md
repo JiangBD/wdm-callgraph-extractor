@@ -32,3 +32,13 @@ Doing this manually inside Ghidra requires repeatedly jumping across nested help
              │
              ▼
 [4. Output: Call Graph + Decompiled C + Compact x64 ASM (.md)]
+## Bonus: Custom x64 WDM Type Archive (`.gdt`) for Clean Decompilation
+
+By default, Ghidra does not ship with Windows Kernel Mode Driver (WDM) structure definitions. Without them, decompiled `.sys` drivers collapse into raw byte offsets and guessed pointer arithmetic (e.g., `*(longlong *)(param_1 + 0x70)`), making exported pseudocode slow to audit.
+
+To solve this, this project includes a workflow for building a **reusable x64 WDM Ghidra Data Type Archive (`.gdt`)**:
+* **WDK Header Parsing with a Compatibility Shim:** Parses the official Windows Driver Kit's `ntddk.h` through Ghidra's C Parser using a lightweight shim header to resolve MSVC-specific macros and compiler intrinsics.
+* **Accurate Kernel Type Recovery:** Restores standard kernel structs—such as `DRIVER_OBJECT`, `DEVICE_OBJECT`, `IRP`, and `IO_STACK_LOCATION`—directly inside Ghidra's decompiler.
+* **Cleaner Call-Graph Reports:** Applying the `.gdt` archive before running `wdm_callgraph_extractor.py` ensures that every function exported in the final Markdown report shows readable Windows kernel types instead of raw offsets.
+
+👉 **Reproduce it on your machine:** Follow the step-by-step setup guide in [`docs/build-wdm-gdt.md`](docs/build-wdm-gdt.md).
